@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>简易性格自评测试</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f232a;
+      --muted: #555b66;
+      --accent: #4a8cff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif; }
+    .container { max-width: 900px; margin: 40px auto; padding: 0 16px; }
+    h1 { font-size: 1.8rem; margin-bottom: 6px; }
+    p.lead { color: var(--muted); margin-top: 0; }
+    .card { background: var(--card); border-radius: 12px; padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,.04); }
+
+    .progress { height: 8px; background: #eee; border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
+    .progress > span { display: block; height: 100%; background: linear-gradient(90deg, #4a8cff, #6ccf9f); width: 0%; }
+
+    .question { border-bottom: 1px solid #eee; padding: 14px 0; }
+    .question:last-child { border-bottom: none; }
+    .qtext { font-size: 1rem; margin: 0 0 8px; }
+    .opts { display: flex; gap: 12px; flex-wrap: wrap; }
+    .opts label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 6px; border: 1px solid #ddd; cursor: pointer; background: #fff; }
+    .opts input { accent-color: var(--accent); }
+
+    .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 6px; }
+    .btn { padding: 10px 14px; border-radius: 6px; border: 1px solid #1e90ff; background: #1e90ff; color: white; cursor: pointer; }
+    .btn.secondary { background: #fff; color: #1e90ff; border: 1px solid #1e90ff; }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+
+    #results { margin-top: 20px; }
+    .trait { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #ddd; }
+    .interpret { margin-top: 8px; color: var(--muted); }
+    @media (max-width: 600px) {
+      .container { margin: 12px auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>简易性格自评测试</h1>
+    <p class="lead">这是一份自我反思的小测验，帮助你了解自己的五大性格维度倾向。请如实回答每道题，答案不等同于临床诊断，仅用于自我了解。</p>
+
+    <div class="card" id="quizCard" aria-label="心理测试题目区">
+      <div class="progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" role="progressbar">
+        <span id="progressBar" style="width:0%"></span>
+      </div>
+
+      <form id="quizForm" autocomplete="off">
+        <!-- 题目 1 -->
+        <div class="question" data-trait="openness" data-reverse="0" id="q1">
+          <p class="qtext">1. 我喜欢尝试新鲜事物，乐于探索未知。</p>
+          <div class="opts" role="radiogroup" aria-label="题目1选项">
+            <label><input type="radio" name="q1" value="1" />1</label>
+            <label><input type="radio" name="q1" value="2" />2</label>
+            <label><input type="radio" name="q1" value="3" />3</label>
+            <label><input type="radio" name="q1" value="4" />4</label>
+            <label><input type="radio" name="q1" value="5" />5</label>
+          </div>
+        </div>
+
+        <!-- 题目 2 -->
+        <div class="question" data-trait="extraversion" data-reverse="0" id="q2">
+          <p class="qtext">2. 在新环境里我通常会主动和陌生人交谈。</p>
+          <div class="opts" role="radiogroup" aria-label="题目2选项">
+            <label><input type="radio" name="q2" value="1" />1</label>
+            <label><input type="radio" name="q2" value="2" />2</label>
+            <label><input type="radio" name="q2" value="3" />3</label>
+            <label><input type="radio" name="q2" value="4" />4</label>
+            <label><input type="radio" name="q2" value="5" />5</label>
+          </div>
+        </div>
+
+        <!-- 题目 3 -->
+        <div class="question" data-trait="conscientiousness" data-reverse="0" id="q3">
+          <p class="qtext">3. 我在计划和执行方面很有条理。</p>
+          <div class="opts" role="radiogroup" aria-label="题目3选项">
+            <label><input type="radio" name="q3" value="1" />1</label>
+            <label><input type="radio" name="q3" value="2" />2</label>
+            <label><input type="radio" name="q3" value="3" />3</label>
+            <label><input type="radio" name="q3" value="4" />4</label>
+            <label><input type="radio" name="q3" value="5" />5</label>
+          </div>
+        </div>
+
+        <!-- 题目 4 -->
+        <div class="question" data-trait="agreeableness" data-reverse="0" id="q4">
+          <p class="qtext">4. 我愿意帮助他人，乐于与人合作。</p>
+          <div class="opts" role="radiogroup" aria-label="题目4选项">
+            <label><input type="radio" name="q4" value="1" />1</label>
+            <label><input type="radio" name="q4" value="2" />2</label>
+            <label><input type="radio" name="q4" value="3" />3</label>
+            <label><input type="radio" name="q4" value="4" />4</label>
+            <label><input type="radio" name="q4" value="5" />5</label>
+          </div>
+        </div>
+
+        <!-- 题目 5 -->
+        <div class="question" data-trait="neuroticism" data-reverse="0" id="q5">
+          <p class="qtext">5. 有时我会因为担心而紧张不安。</p>
+          <div class="opts" role="radiogroup" aria-label="题目5选项">
+            <label><input type="radio" name="q5" value="1" />1</label>
+            <label><input type="radio" name="q5" value="2" />2</label>
+            <label><input type="radio" name="q5" value="3" />3</label>
+            <label><input type="radio" name="q5" value="4" />4</label>
+            <label><input type="radio" name="q5" value="5" />5</label>
+          </div>
+        </div>
+
+        <!-- 题目 6（反向：开放性，值高表示低开放性） -->
+        <div class="question" data-trait="openness" data-reverse="1" id="q6">
+          <p class="qtext">6. 我对新任务常感到不知所措，喜欢按部就班。</p>
+          <div class="opts" role="radiogroup" aria-label="题目6选项">
+            <label><input type="radio" name="q6" value="1" />1</label>
+            <label><input type="radio" name="q6" value="2" />2</label>
+            <label><input type="radio" name="q6" value="3" />3</label>
+            <label><input type="radio" name="q6" value="4" />4</label>
+            <label><input type="radio" name="q6" value="5" />5</label>
+          </div>
+        </div>
+
+        <!-- 题目 7（反向：外向性） -->
+        <div class="question" data-trait="extraversion" data-reverse="1" id="q7">
+          <p class="qtext">7. 我更喜欢独处，不太在乎他人的看法。</p>
+          <div class="opts" role="radiogroup" aria-label="题目7选项">
+            <label><input type="radio" name="q7" value="1" />1</label>
+            <label><input type="radio" name="q7" value="2" />2</label>
+            <label><input type="radio" name="q7" value="3" />3</label>
+            <label><input type="radio" name="q7" value="4" />4</label>
+            <label><input type="radio" name="q7" value="5" />5</label>
+          </div>
+        </div>
+
+        <!-- 题目 8 -->
+        <div class="question" data-trait="conscientiousness" data-reverse="0" id="q8">
+          <p class="qtext">8. 我做事往往能一贯地完成，注重细节。</p>
+          <div class="opts" role="radiogroup" aria-label="题目8选项">
+            <label><input type="radio" name="q8" value="1" />1</label>
+            <label><input type="radio" name="q8" value="2" />2</label>
+            <label><input type="radio" name="q8" value="3" />3</label>
+            <label><input type="radio" name="q8" value="4" />4</label>
+            <label><input type="radio" name="q8" value="5" />5</label>
+          </div>
+        </div>
+
+        <!-- 题目 9 -->
+        <div class="question" data-trait="agreeableness" data-reverse="1" id="q9">
+          <p class="qtext">9. 我对他人较为宽容，容易原谅。</p>
+          <div class="opts" role="radiogroup" aria-label="题目9选项">
+            <label><input type="radio" name="q9" value="1" />1</label>
+            <label><input type="radio" name="q9" value="2" />2</label>
+            <label><input type="radio" name="q9" value="3" />3</label>
+            <label><input type="radio" name="q9" value="4" />4</label>
+            <label><input type="radio" name="q9" value="5" />5</label>
+          </div>
+        </div>
+
+        <!-- 题目 10 -->
+        <div class="question" data-trait="neuroticism" data-reverse="0" id="q10">
+          <p class="qtext">10. 遇到困难时，我容易焦虑并放大问题。</p>
+          <div class="opts" role="radiogroup" aria-label="题目10选项">
+            <label><input type="radio" name="q10" value="1" />1</label>
+            <label><input type="radio" name="q10" value="2" />2</label>
+            <label><input type="radio" name="q10" value="3" />3</label>
+            <label><input type="radio" name="q10" value="4" />4</label>
+            <label><input type="radio" name="q10" value="5" />5</label>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:14px;">
+          <button type="submit" class="btn" id="submitBtn">提交测验</button>
+          <button type="button" class="btn secondary" id="resetBtn" aria-label="重新开始">重新开始</button>
+        </div>
+      </form>
+    </div>
+
+    <section id="results" hidden aria-labelledby="resultsTitle" aria-live="polite" class="card">
+      <h2 id="resultsTitle">测试结果</h2>
+      <div id="traitScores"></div>
+      <p class="interpret" id="interpretation"></p>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn secondary" id="saveLocalBtn">保存到本地记录</button>
+      </div>
+    </section>
+
+    <div id="history" class="card" style="margin-top:14px;" hidden>
+      <h3>最近记录</h3>
+      <pre id="historyContent" style="margin:0; padding:0; white-space:pre-wrap;"></pre>
+    </div>
+
+    <p style="color:var(--muted); margin-top:16px;">
+      免责声明：该测试仅用于娱乐和自我探索，不替代专业心理评估。如你有情绪困扰，请咨询专业人士。
+    </p>
+  </div>
+
+  <script>
+    (function(){
+      const TRAITS = [' openness','extraversion','conscientiousness','agreeableness','neuroticism'].map(t => t.trim().toLowerCase());
+      // 实际使用时请确保 key 一致，这里统一为小写 trait 名称
+      const TRAIT_LABELS = {
+        openness: '开放性',
+        extraversion: '外向性',
+        conscientiousness: '尽责性',
+        agreeableness: '亲和性',
+        neuroticism: '神经质'
+      };
+
+      const quizForm = document.getElementById('quizForm');
+      const resultsSection = document.getElementById('results');
+      const traitScoresDiv = document.getElementById('traitScores');
+      const interpretationP = document.getElementById('interpretation');
+      const progressBar = document.getElementById('progressBar');
+      const historyDiv = document.getElementById('history');
+      const historyContent = document.getElementById('historyContent');
+      const saveLocalBtn = document.getElementById('saveLocalBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const submitBtn = document.getElementById('submitBtn');
+
+      const QUESTIONS = [
+        { id:'q1', trait:'openness', reverse:false, text:'我喜欢尝试新鲜事物，乐于探索未知。'},
+        { id:'q2', trait:'extraversion', reverse:false, text:'在新环境里我通常会主动和陌生人交谈。'},
+        { id:'q3', trait:'conscientiousness', reverse:false, text:'我在计划和执行方面很有条理。'},
+        { id:'q4', trait:'agreeableness', reverse:false, text:'我愿意帮助他人，乐于与人合作。'},
+        { id:'q5', trait:'neuroticism', reverse:false, text:'有时我会因为担心而紧张不安。'},
+        { id:'q6', trait:'openness', reverse:true, text:'我对新任务常感到不知所措，喜欢按部就班。'},
+        { id:'q7', trait:'extraversion', reverse:true, text:'我更喜欢独处，不太在乎他人的看法。'},
+        { id:'q8', trait:'conscientiousness', reverse:false, text:'我做事往往能一贯地完成，注重细节。'},
+        { id:'q9', trait:'agreeableness', reverse:true, text:'我对他人较为严格，较少原谅。'},
+        { id:'q10', trait:'neuroticism', reverse:false, text:'遇到困难时，我容易焦虑并放大问题。'}
+      ];
+
+      // 更新进度条
+      function updateProgress(){
+        const total = QUESTIONS.length;
+        let answered = 0;
+        QUESTIONS.forEach(q => {
+          const radios = document.querySelectorAll(`input[name="${q.id}"]`);
+          radios.forEach(r => {
+            if (r.checked) answered++;
+          });
+        });
+        const pct = Math.min(100, Math.round((answered / total) * 100));
+        progressBar.style.width = pct + '%';
+        progressBar.parentElement.setAttribute('aria-valuenow', String(pct));
+        progressBar.parentElement.setAttribute('title', '已回答 ' + answered + ' / ' + total);
+      }
+
+      // 计算并展示结果
+      function computeResults(){
+        const traitSums = { openness:0, extraversion:0, conscientiousness:0, agreeableness:0, neuroticism:0 };
+        const traitCounts = { openness:0, extraversion:0, conscientiousness:0, agreeableness:0, neuroticism:0 };
+
+        let allAnswered = true;
+
+        QUESTIONS.forEach(q => {
+          const val = parseInt(document.querySelector(`input[name="${q.id}"]:checked`)?.value);
+          if (Number.isNaN(val)) {
+            allAnswered = false;
+            return;
+          }
+          let score = val;
+          if (q.reverse) score = 6 - val; // 反向题
+          traitSums[q.trait] += score;
+          traitCounts[q.trait] += 1;
+        });
+
+        if (!allAnswered) {
+          alert('请先回答完所有问题后再提交。');
+          return null;
+        }
+
+        const result = {};
+        for (const t of Object.keys(traitSums)) {
+          const avg = traitCounts[t] ? (traitSums[t] / traitCounts[t]) : 0;
+          result[t] = { avg: avg };
+        }
+
+        // 产出文字描述
+        let interpretation = '';
+        // 简要区分等级
+        for (const t of Object.keys(result)) {
+          const a = result[t].avg;
+          const label = a >= 4 ? '高' : a >= 3 ? '中' : '低';
+          interpretation += `${TRAIT_LABELS[t]}倾向：${label}（平均分 ${a.toFixed(2)}）\n`;
+        }
+
+        return { result, interpretation: interpretation.trim() };
+      }
+
+      // 显示结果
+      function showResults(out){
+        // 清空旧结果
+        traitScoresDiv.innerHTML = '';
+        for (const t of Object.keys(out.result)) {
+          const val = out.result[t].avg;
+          const es = TRAIT_LABELS[t];
+          const line = document.createElement('div');
+          line.className = 'trait';
+          line.innerHTML = `<span>${es}</span><span>${val.toFixed(2)}</span>`;
+          traitScoresDiv.appendChild(line);
+        }
+        interpretationP.textContent = '解读：' + out.interpretation.replace(/\n/g, ' ');
+        resultsSection.hidden = false;
+        // 也隐藏表单以聚焦结果
+        quizForm.style.opacity = '0.6';
+      }
+
+      // 事件：提交
+      quizForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const out = computeResults();
+        if (!out) return;
+        showResults(out);
+        // 保存到本地历史
+        saveHistory(out);
+        // 禁用提交按钮防止重复提交
+        submitBtn.disabled = true;
+      });
+
+      // 重新开始
+      resetBtn.addEventListener('click', () => {
+        // 重置表单
+        quizForm.reset();
+        resultsSection.hidden = true;
+        quizForm.style.opacity = '1';
+        submitBtn.disabled = false;
+        updateProgress();
+      });
+
+      // 保存历史到本地
+      function saveHistory(out){
+        const payload = {
+          time: new Date().toISOString(),
+          data: {
+            openness: out.result.openness.avg,
+            extraversion: out.result.extraversion.avg,
+            conscientiousness: out.result.conscientiousness.avg,
+            agreeableness: out.result.agreeableness.avg,
+            neuroticism: out.result.neuroticism.avg
+          },
+          interpretation: out.interpretation
+        };
+        try {
+          const arr = JSON.parse(localStorage.getItem('psych_history') || '[]');
+          arr.unshift(payload); // 最近记录放前面
+          localStorage.setItem('psych_history', JSON.stringify(arr.slice(0, 20))); // 最多保留20条
+          renderHistory();
+        } catch (err) {
+          console.warn('保存历史失败', err);
+        }
+      }
+
+      function renderHistory(){
+        const arr = JSON.parse(localStorage.getItem('psych_history') || '[]');
+        if (!arr.length) {
+          historyDiv.hidden = true;
+          historyContent.textContent = '';
+          return;
+        }
+        historyDiv.hidden = false;
+        const lines = arr.map(item => {
+          const t = new Date(item.time);
+          const ts = t.toLocaleString();
+          return `[${ts}] 开放性 ${item.data.openess ?? item.data.openness?.toFixed(2)}`; // 简化展示
+        });
+        historyContent.textContent = arr.map((item,i) => {
+          const t = new Date(item.time);
+          const ts = t.toLocaleString();
+          return `时间: ${ts}\n开放性: ${item.data.openess ?? item.data.openness?.toFixed(2)} 外向性: ${item.data.extraversion?.toFixed(2)} 尽责性: ${item.data.conscientiousness?.toFixed(2)} 亲和性: ${item.data.agreeableness?.toFixed(2)} 神经质: ${item.data.neuroticism?.toFixed(2)}\n信息: ${item.interpretation}`;
+        }).join('\n\n');
+      }
+
+      // 初始加载时更新进度与历史
+      updateProgress();
+      renderHistory();
+
+      // 当选项变更时，更新进度条
+      quizForm.addEventListener('change', updateProgress);
+
+      // 初始化显示
+      resultsSection.hidden = true;
+    })();
+  </script>
+</body>
+</html>
